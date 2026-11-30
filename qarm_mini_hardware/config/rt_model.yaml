@@ -1,0 +1,18 @@
+# RT model settings read by launch/hardware.launch.py (not a ROS parameter file).
+# Only used when the launch file is run with start_rt:=true.
+
+rt_model:
+  # Model name, as built by QUARC. Used to name the process and to stop the model
+  # with "quarc_run -q".
+  name: qarm_mini_driver
+
+  # Built RT executable. A relative path is resolved against this package's rt/ folder.
+  # Override at launch with rt_executable:=<path>.
+  executable: qarm_mini_driver.rt-linux_qbot_platform
+
+  # QUARC target the model is loaded on. Override with rt_target_uri:=<uri>.
+  target_uri: tcpip://localhost:17000
+
+  # Arguments passed to quarc_run after the executable (model directory and
+  # external-mode URI options).
+  model_args: ["-d", "%d", "-uri", "tcpip://%m:17001"]

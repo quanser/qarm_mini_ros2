@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>qarm_mini_hardware</name>
+  <version>0.1.0</version>
+  <description>
+    Hardware interface for the QArm Mini: a lifecycle node that exchanges joint
+    state and commands with the qarm_mini_driver QUARC real-time model over a
+    Quanser Persistent Stream. Actuator commands are disabled by default.
+  </description>
+  <maintainer email="john.pineros@quanser.com">John Pineros</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_lifecycle</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>lifecycle_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <!-- qarm_mini_camera -->
+  <depend>image_transport</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <!-- hardware.launch.py reads config/rt_model.yaml. -->
+  <exec_depend>python3-yaml</exec_depend>
+
+  <!-- The Quanser SDK (quanser_communications) and QUARC runtime (quarc_run) are not
+       rosdep keys. Install them separately; see README.md. -->
+
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

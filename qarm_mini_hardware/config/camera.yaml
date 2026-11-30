@@ -1,0 +1,17 @@
+# Parameters for qarm_mini_camera (colour CSI camera, Quanser video_capture API).
+# Publishes bgr8 images.
+# All are read once at startup.
+
+qarm_mini_camera:
+  ros__parameters:
+    # Opens video://localhost:<camera_num>.
+    camera_num: 0
+
+    # Only some size/rate combinations are accepted by the camera:
+    # 640x400@210, 640x480@180, 1280x720@130, 1280x800@120.
+    frame_width: 640
+    frame_height: 400
+    frame_rate: 120.0
+
+    image_topic: "qarm_mini/camera/image"
+    frame_id: "qarm_mini_camera"
